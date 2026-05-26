@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>恩物與蒙特梭利教具配對遊戲</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="topbar" aria-labelledby="game-title">
+        <div>
+          <p class="eyebrow">幼兒教育教具辨識</p>
+          <h1 id="game-title">恩物與蒙特梭利教具配對遊戲</h1>
+        </div>
+        <div class="stats" aria-label="遊戲狀態">
+          <div>
+            <span id="score">0</span>
+            <small>得分</small>
+          </div>
+          <div>
+            <span id="matches">0/0</span>
+            <small>配對</small>
+          </div>
+          <div>
+            <span id="attempts">0</span>
+            <small>嘗試</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="遊戲設定">
+        <div class="segmented" role="group" aria-label="選擇題組">
+          <button class="mode-button is-active" type="button" data-mode="all">全部</button>
+          <button class="mode-button" type="button" data-mode="froebel">福祿貝爾</button>
+          <button class="mode-button" type="button" data-mode="montessori">蒙特梭利</button>
+        </div>
+        <button class="icon-button" id="reset" type="button" aria-label="重新開始">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </section>
+
+      <section class="board-wrap" aria-live="polite">
+        <div class="column">
+          <div class="column-title">
+            <h2>圖片卡</h2>
+            <span>先選一張圖片</span>
+          </div>
+          <div class="card-grid" id="image-board" aria-label="圖片卡區"></div>
+        </div>
+        <div class="column">
+          <div class="column-title">
+            <h2>文字卡</h2>
+            <span>再選相同教具名稱</span>
+          </div>
+          <div class="card-grid" id="text-board" aria-label="文字卡區"></div>
+        </div>
+      </section>
+
+      <section class="feedback" id="feedback">
+        請選擇一張圖片卡與一張文字卡。
+      </section>
+
+      <dialog id="win-dialog">
+        <div class="dialog-content">
+          <p class="eyebrow">完成配對</p>
+          <h2>太好了，全部配對成功！</h2>
+          <p id="win-summary"></p>
+          <button id="play-again" type="button">再玩一次</button>
+        </div>
+      </dialog>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
